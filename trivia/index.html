@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Part 1: Multiple Choice Logic
+                let incorrectButtons = document.querySelectorAll('.incorrect');
+                for (let i = 0; i < incorrectButtons.length; i++) {
+                    incorrectButtons[i].addEventListener('click', function() {
+                        // Reset other buttons in the same section
+                        let parent = incorrectButtons[i].parentElement;
+                        let buttons = parent.querySelectorAll('button');
+                        for (let j = 0; j < buttons.length; j++) {
+                            buttons[j].style.backgroundColor = '#d9d9d9';
+                        }
+                        incorrectButtons[i].style.backgroundColor = '#f44336';
+                        parent.querySelector('#part1-feedback').innerHTML = 'Incorrect';
+                    });
+                }
+
+                let correctButton = document.querySelector('.correct');
+                correctButton.addEventListener('click', function() {
+                    let parent = correctButton.parentElement;
+                    let buttons = parent.querySelectorAll('button');
+                    for (let j = 0; j < buttons.length; j++) {
+                        buttons[j].style.backgroundColor = '#d9d9d9';
+                    }
+                    correctButton.style.backgroundColor = '#4CAF50';
+                    parent.querySelector('#part1-feedback').innerHTML = 'Correct!';
+                });
+
+                // Part 2: Free Response Logic
+                document.querySelector('#check-answer').addEventListener('click', function() {
+                    let inputField = document.querySelector('#free-response-input');
+                    let userValue = inputField.value.trim().toLowerCase();
+                    let feedback = document.querySelector('#part2-feedback');
+
+                    if (userValue === 'switzerland') {
+                        inputField.style.backgroundColor = '#4CAF50';
+                        feedback.innerHTML = 'Correct!';
+                    } else {
+                        inputField.style.backgroundColor = '#f44336';
+                        feedback.innerHTML = 'Incorrect';
+                    }
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice</h2>
+                <hr>
+                <h3>In which country is it illegal to own only one guinea pig, as a lone guinea pig might get lonely?</h3>
+                <button class="incorrect">France</button> <button class="incorrect">Japan</button> <button class="correct">Switzerland</button> <button class="incorrect">Australia</button> <p id="part1-feedback" class="feedback"></p>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <h3>What is the capital city of France?</h3>
+                <input id="free-response-input" type="text">
+                <button id="check-answer">Check Answer</button>
+                <p id="part2-feedback" class="feedback"></p>
+            </div>
+        </div>
+    </body>
+</html>

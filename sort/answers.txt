@@ -1,0 +1,14 @@
+sort1 uses: Bubble Sort
+
+How do you know?:
+When running sort1 on sorted files (e.g., sorted10000.txt), it executes almost instantly because Bubble Sort finishes in O(n) time when no swaps are needed. However, on reversed or random files of 50,000 numbers, its runtime increases dramatically to O(n^2), taking significantly longer than Merge Sort.
+
+sort2 uses: Merge Sort
+
+How do you know?:
+sort2 is the fastest program by far when sorting large unsorted or reversed files (e.g., random50000.txt and reversed50000.txt). Its execution time is nearly identical across sorted, reversed, and random inputs, which matches Merge Sort's consistent O(n log n) time complexity.
+
+sort3 uses: Selection Sort
+
+How do you know?:
+sort3 takes roughly the same amount of time to process sorted, reversed, and random inputs of the same size. Unlike sort1 (Bubble Sort), it does not run faster on an already sorted list because Selection Sort must always scan the remaining unsorted portion, resulting in an O(n^2) runtime across all input cases.

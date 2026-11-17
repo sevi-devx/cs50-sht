@@ -1,0 +1,24 @@
+10 Distinct HTML Tags Used:
+1. <nav>
+2. <div>
+3. <a>
+4. <button>
+5. <ul>
+6. <li>
+7. <main>
+8. <h1>
+9. <p>
+10. <form>
+
+5 CSS Properties Used:
+1. font-family
+2. background-color
+3. padding
+4. border-radius
+5. box-shadow
+
+JavaScript Usage:
+JavaScript was used to display an alert pop-up when the hero button on index.html is clicked, and to capture the user's name upon form submission in contact.html to output a dynamic confirmation message.
+
+Bootstrap Usage:
+Bootstrap was integrated to structure responsive navigation bars across all pages, format modern cards on the hobbies page, and style forms and layout containers.

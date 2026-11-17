@@ -1,0 +1,5 @@
+1. Based on the dataset, the listener's audio aura is energetic and upbeat, as many of the top songs display high energy and danceability scores.
+
+2. A simple average across the top 100 songs might not accurately reflect a user's aura because it treats every song in the top 100 equally. A song played 500 times counts the same as a song played 5 times.
+
+3. A better calculation would weight each song's audio attributes (energy, danceability, valence) by its total play count, or measure audio aura based on time spent listening rather than just rank order.
